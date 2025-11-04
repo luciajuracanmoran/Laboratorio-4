@@ -5,8 +5,8 @@ import modelo.*;
 import vista.CMSVista;
 
 public class CMSControlador {
-    private CMSModelo modelo;
-    private CMSVista vista;
+    private final CMSModelo modelo;
+    private final CMSVista vista;
     private Usuario usuarioActual;
 
     public CMSControlador(CMSModelo modelo, CMSVista vista, String nombreUsuario) {
@@ -15,7 +15,7 @@ public class CMSControlador {
         this.usuarioActual = modelo.obtenerUsuario(nombreUsuario); 
 
         if (this.usuarioActual == null) {
-            // ¡ESTA ES LA CORRECCIÓN CLAVE! Ya no usamos el error de sintaxis "rol: 'Ninguno'".
+
             this.usuarioActual = new Usuario("Invitado", "Ninguno"); 
         }
     }
@@ -30,25 +30,26 @@ public class CMSControlador {
             return;
         }
 
-        Contenido nuevoContenido = null;
+        Contenido nuevoContenido;
         switch (tipo.toLowerCase()) {
-            case "articulo":
+            case "articulo" -> {
                 int numPalabras = (int) (Math.random() * 1000) + 100;
                 nuevoContenido = new Articulo(id, titulo, cuerpo, categoria, etiqueta, usuarioActual.getNombreUsuario(), numPalabras);
-                break;
-            case "video":
+            }
+            case "video" -> {
                 int duracion = (int) (Math.random() * 600) + 30;
                 String url = "http://ega.com/video/" + id;
                 nuevoContenido = new Video(id, titulo, cuerpo, categoria, etiqueta, usuarioActual.getNombreUsuario(), duracion, url);
-                break;
-            case "imagen":
+            }
+            case "imagen" -> {
                 int x = 1920;
                 int y = 1080;
                 nuevoContenido = new Imagen(id, titulo, cuerpo, categoria, etiqueta, usuarioActual.getNombreUsuario(), x, y);
-                break;
-            default:
+            }
+            default -> {
                 vista.mostrarResultado("Tipo de contenido no soportado.");
                 return;
+            }
         }
 
         modelo.agregarContenido(nuevoContenido);
